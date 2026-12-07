@@ -7,7 +7,6 @@ from datetime import datetime
 from pathlib import Path
 
 import jsonschema
-import requests
 from jinja2 import BaseLoader, Environment
 
 CONFIG_TEMPLATE = r"""
@@ -61,11 +60,7 @@ def render_config(settings_path: Path, context: dict) -> dict:
 
 
 def main() -> None:
-    print("Fetching latest mrpro version...")
-    latest_mrpro_version: str = requests.get("https://pypi.org/pypi/mrpro/json").json()["info"]["version"]
-    print(f"Latest mrpro version: {latest_mrpro_version}")
-    mrpro_major, mrpro_minor = latest_mrpro_version.split(".", 1)
-    config = render_config(Path("settings.json"), {"mrpro_major": mrpro_major, "mrpro_minor": mrpro_minor})
+    config = render_config(Path("settings.json"), {})
 
     schema = json.load(Path("siemens_schema.json").open())
     if errors := list(jsonschema.Draft7Validator(schema).iter_errors(config)):
@@ -96,8 +91,6 @@ def main() -> None:
                 f"CONFIG={config_encoded}",
                 "--build-arg",
                 f"VERSION={version}",
-                "--build-arg",
-                f"MRPRO_VERSION={latest_mrpro_version}",
             ],
             check=True,
         )

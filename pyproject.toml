@@ -21,7 +21,7 @@ classifiers = [
     "Programming Language :: Python :: 3 :: Only",
 ]
 
-dependencies = ["jsonschema", "requests", "jinja2"]
+dependencies = ["jsonschema", "jinja2"]
 
 [tool.mypy]
 warn_return_any = false
