@@ -5,7 +5,7 @@ FROM nvidia/cuda:${CUDA_VERSION}-base-ubuntu${UBUNTU_VERSION}
 
 # Python
 RUN apt-get update && apt-get install --no-install-recommends -y \
-        python3-pip git && \
+        python3-pip && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Torch
@@ -17,11 +17,7 @@ RUN python3 -m pip --no-cache-dir install \
        
 # MR2
 ARG MR2_VERSION=0.261029
-RUN python3 -m pip --no-cache-dir install \
-        requests platformdirs
-RUN python3 -m pip --no-cache-dir install \
-        "mr2 @ git+https://github.com/fzimmermann89/mr2.git@v${MR2_VERSION}"
-
+RUN python3 -m pip --no-cache-dir install "mrtwo==${MR2_VERSION}"
 
 # MRpro Server
 WORKDIR /home
