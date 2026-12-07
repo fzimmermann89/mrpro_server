@@ -15,13 +15,9 @@ RUN python3 -m pip --no-cache-dir install \
         --index-url https://download.pytorch.org/whl/${TORCH_VARIANT}\
         torch==${TORCH_VERSION} torchvision
        
-# MRpro    
-ARG MRPRO_VERSION=0.250708
-RUN python3 -m pip --no-cache-dir install \
-        requests platformdirs
-RUN python3 -m pip --no-cache-dir install \
-        mrpro==${MRPRO_VERSION}
-
+# MR2
+ARG MR2_VERSION=0.261208
+RUN python3 -m pip --no-cache-dir install "mrtwo==${MR2_VERSION}"
 
 # MRpro Server
 WORKDIR /home
@@ -34,7 +30,7 @@ ARG CONFIG
 LABEL maintainer="PTB"
 LABEL org.opencontainers.image.ref.name="mrpro_openrecon"
 LABEL org.opencontainers.image.description="MRpro Open Recon"
-LABEL org.opencontainers.image.url="https://github.com/PTB-MR/mrpro"
+LABEL org.opencontainers.image.url="https://github.com/fzimmermann89/mr2"
 LABEL org.opencontainers.image.authors="PTB"
 LABEL org.opencontainers.image.version=${VERSION}
 LABEL com.siemens-healthineers.magneticresonance.openrecon.metadata:1.1.0=${CONFIG}

@@ -1,7 +1,9 @@
 # Openrecon MRpro Server
 
-Basic docker image for an openrecon image using [MRpro](https://github.com/PTB-MR/mrpro) for MRI image reconstruction.
+Basic docker image for an openrecon image using [MR2](https://github.com/fzimmermann89/mr2) for MRI image reconstruction.
 This can be run on Siemens MRI scanners with openrecon enabled.
+
+The server buffers acquisitions until the MRD close message, then passes them and the XML header directly to MR2 in memory.
 
 ## Build requirements
 
