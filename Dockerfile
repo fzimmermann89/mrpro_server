@@ -15,12 +15,12 @@ RUN python3 -m pip --no-cache-dir install \
         --index-url https://download.pytorch.org/whl/${TORCH_VARIANT}\
         torch==${TORCH_VERSION} torchvision
        
-# MR2 revision with support for in-memory ISMRMRD acquisitions
-ARG MR2_REVISION=8f740c7a94e9be44c4e225efdbad3e02c73e83b8
+# MR2
+ARG MR2_VERSION=0.261029
 RUN python3 -m pip --no-cache-dir install \
         requests platformdirs
 RUN python3 -m pip --no-cache-dir install \
-        "mr2 @ git+https://github.com/fzimmermann89/mr2.git@${MR2_REVISION}"
+        "mr2 @ git+https://github.com/fzimmermann89/mr2.git@v${MR2_VERSION}"
 
 
 # MRpro Server
