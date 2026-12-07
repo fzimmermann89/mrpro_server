@@ -16,7 +16,7 @@ RUN python3 -m pip --no-cache-dir install \
         torch==${TORCH_VERSION} torchvision
        
 # MR2
-ARG MR2_VERSION=0.261029
+ARG MR2_VERSION=0.261207
 RUN python3 -m pip --no-cache-dir install "mrtwo==${MR2_VERSION}"
 
 # MRpro Server
