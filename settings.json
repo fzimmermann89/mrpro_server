@@ -1,6 +1,6 @@
 {
     "name": "MRpro-SENSE",
-    "version": "1.261207.0",
+    "version": "1.261208.0",
     "vendor": "PTB",
     "information": "MRpro SENSE reconstruction",
     "can_process_adjustment_data": false,
